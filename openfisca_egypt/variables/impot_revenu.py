@@ -62,7 +62,21 @@ class impot_revenu(Variable):
     entity = Person
     definition_period = YEAR
     label = "Personal income tax due on the schedule of art. 8, in EGP per year"
-    reference = "Law No. 91 of 2005, art. 8, as replaced by Laws No. 26 of 2020, 30 of 2023, 175 of 2023 and 7 of 2024"
+    reference = (
+        "Law No. 91 of 2005, art. 8, as replaced by Decree-laws No. 51 of 2011 and 96 of 2015, Laws No. 11 of 2013, "
+        "82 of 2017, 97 of 2018, 26 of 2020, 30 of 2023, 175 of 2023 and 7 of 2024"
+    )
+
+    def formula_2005_07_01(person, period, parameters):
+        # Marginal schedule; from July 2017, reduction of the tax according to the highest bracket reached.
+        # A year is computed with the law in force on 1 January (the same convention as from 2020).
+        p = parameters(period).impot_revenu
+        arrondi = p.arrondi
+        revenu = np.floor(person("revenu_net_imposable", period) / arrondi) * arrondi
+        impot = p.bareme.calc(revenu)
+        # Barème de réduction vide avant juillet 2017 et après juin 2020.
+        reduction = p.reduction.calc(revenu, right=True) if len(p.reduction.thresholds) else 0
+        return impot * (1 - reduction)
 
     def formula_2020_07_01(person, period, parameters):
         p = parameters(period).impot_revenu
