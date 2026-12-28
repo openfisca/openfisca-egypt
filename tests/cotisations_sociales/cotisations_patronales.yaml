@@ -1,0 +1,51 @@
+# Cotisations patronales de la loi 148/2019 : plafond du salaire de cotisation de 2026 (16 700 EGP).
+
+- name: Private sector employee above the ceiling in 2026 (guide example, 20,000 EGP a month)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+  output:
+    # 12 % old age (2,004 EGP, as in the guide) + 1 % gratuity + 1 % + 0.5 % work injury
+    # + 3.25 % sickness + 1 % unemployment = 18.75 %
+    cotisations_patronales: 3131.25
+
+- name: Private sector employee covered by the comprehensive health insurance
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+    affilie_assurance_sante_universelle: true
+  output:
+    # 12 % + 1 % + 0.5 % + 0.25 % sickness wage compensation + 1 % = 14.75 %
+    cotisations_patronales: 2463.25
+
+- name: Civilian employee of the State administrative apparatus
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+    categorie_salarie: administration
+  output:
+    # 12 % + 1 % + 1 % + 0.25 % work injury (halved) + 3 % sickness, no unemployment = 17.25 %
+    cotisations_patronales: 2880.75
+
+- name: Employee of a public business sector company
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+    categorie_salarie: secteur_public
+  output:
+    # 17.25 % + 1 % unemployment = 18.25 %
+    cotisations_patronales: 3047.75
+
+- name: Domestic worker at the floor (no unemployment insurance)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 2000
+    categorie_salarie: domestique_ou_famille
+  output:
+    # 2,700 EGP × 17.75 %
+    cotisations_patronales: 479.25

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+* Employer social insurance contributions (Law No. 148 of 2019, art. 19, 36, 46, 70, 85 and 86), from 2020:
+  old age 12 %, end-of-service gratuity 1 %, work injury 1 % medical care (outside the comprehensive health
+  insurance) and 0.5 % cash benefits (halved for the State and the public sector), sickness 3 % medical care
+  (outside the comprehensive health insurance) plus 0.25 % wage compensation for items 3 to 5 of art. 2,
+  unemployment 1 % for items 2 and 3 of art. 2.
+* New variable `categorie_salarie` (items of the first category of art. 2).
+* Not modelled: the rise of the work injury rate up to 1 % with the risk of the activity (no published scale),
+  the halvings licensed by the Authority (art. 46 and 70).
+
 ## 0.1.0
 
 * First version (MOD-30, lot 1).
