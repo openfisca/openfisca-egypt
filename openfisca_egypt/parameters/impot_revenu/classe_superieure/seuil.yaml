@@ -1,0 +1,8 @@
+description: Threshold of the top class of total annual net income
+metadata:
+  unit: currency-EGP
+values:
+  2020-07-01:
+    value: null
+  2023-07-01:
+    value: 1200000

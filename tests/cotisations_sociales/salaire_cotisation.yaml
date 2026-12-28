@@ -1,0 +1,29 @@
+# Cotisations salariales de la loi 148/2019 : bornes du salaire de cotisation de 2026 (16 700 et 2 700 EGP).
+
+- name: Wage above the ceiling in 2026 (guide example, 20,000 EGP a month)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+  output:
+    salaire_cotisation: 16700
+    # 9 % old age (1,503 EGP, as in the guide) + 1 % gratuity + 1 % sickness
+    cotisations_salariales: 1837
+
+- name: Wage below the floor in 2026
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 2000
+  output:
+    salaire_cotisation: 2700
+    cotisations_salariales: 297
+
+- name: Employee covered by the comprehensive health insurance (no sickness contribution)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 10000
+    affilie_assurance_sante_universelle: true
+  output:
+    cotisations_salariales: 1000

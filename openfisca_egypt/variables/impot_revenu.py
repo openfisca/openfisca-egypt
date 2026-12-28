@@ -1,0 +1,71 @@
+import numpy as np
+
+from openfisca_core.errors import ParameterNotFoundError
+from openfisca_core.model_api import ADD, YEAR, Variable, max_
+
+from openfisca_egypt.entities import Person
+
+
+class revenu_net_imposable(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Total annual net income subject to the schedule (wages only in this version), in EGP"
+    reference = "Law No. 91 of 2005, art. 6, 8 and 13"
+
+    def formula(person, period, parameters):
+        salaire = person("salaire_de_base", period, options=[ADD])
+        cotisations = person("cotisations_salariales", period, options=[ADD])
+        exoneration = parameters(period).impot_revenu.exoneration_personnelle
+        return max_(salaire - cotisations - exoneration, 0)
+
+
+def impot_bareme_classes(revenu, bareme, classes, classe_superieure):
+    """Tax of art. 8 by classes of total income (since Law No. 26 of 2020).
+
+    Up to the first class threshold, the marginal schedule applies. In class j (rank of the first taxable
+    bracket kept), the whole income up to the upper limit of that bracket is taxed at its rate, then the
+    brackets above follow the schedule. Above the top-class threshold (since July 2023), the income is taxed
+    at the lower rate up to the threshold and at the higher rate beyond."""
+    seuils = np.array(bareme.thresholds, dtype=float)
+    taux = np.array(bareme.rates, dtype=float)
+    n = len(seuils)
+    hauts = np.append(seuils[1:], np.inf)
+    rang = np.zeros_like(revenu)
+    for seuil, montant in zip(classes.thresholds, classes.amounts):
+        rang = np.where(revenu > seuil, montant, rang)
+    impot = np.zeros_like(revenu)
+    for k in range(n):
+        tranche = np.clip(np.minimum(revenu, hauts[k]) - seuils[k], 0, None)
+        # rang 0 : barème marginal ; rang j : tranches de rang < j supprimées, la tranche j part de zéro
+        part = np.where(
+            rang == 0,
+            taux[k] * tranche,
+            np.where(k < rang, 0, np.where(k == rang, taux[k] * np.minimum(revenu, hauts[k]), taux[k] * tranche)),
+        )
+        impot = impot + part
+    try:
+        seuil_sup = classe_superieure.seuil
+    except ParameterNotFoundError:  # pas de classe supérieure avant juillet 2023
+        seuil_sup = None
+    if seuil_sup is not None:
+        haut = revenu > seuil_sup
+        impot_sup = classe_superieure.taux_bas * np.minimum(revenu, seuil_sup) + classe_superieure.taux_haut * np.clip(
+            revenu - seuil_sup, 0, None
+        )
+        impot = np.where(haut, impot_sup, impot)
+    return impot
+
+
+class impot_revenu(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Personal income tax due on the schedule of art. 8, in EGP per year"
+    reference = "Law No. 91 of 2005, art. 8, as replaced by Laws No. 26 of 2020, 30 of 2023, 175 of 2023 and 7 of 2024"
+
+    def formula_2020_07_01(person, period, parameters):
+        p = parameters(period).impot_revenu
+        arrondi = p.arrondi
+        revenu = np.floor(person("revenu_net_imposable", period) / arrondi) * arrondi
+        return impot_bareme_classes(revenu, p.bareme, p.classes, p.classe_superieure)

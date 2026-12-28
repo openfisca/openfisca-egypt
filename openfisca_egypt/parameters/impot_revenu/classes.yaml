@@ -1,0 +1,46 @@
+description: >-
+  Classes of total annual net income (art. 8 since Law No. 26 of 2020): above each threshold, the taxpayer
+  loses the zero-rate band and the lower brackets; the amount is the rank of the first taxable bracket kept,
+  which applies from the first pound
+metadata:
+  type: single_amount
+  threshold_unit: currency-EGP
+  amount_unit: rank
+  reference:
+    2020-07-01:
+      title: Law No. 26 of 2020, art. 8 as replaced (Official Gazette No. 19 تابع of 7 May 2020, p. 10-12)
+      href: https://manshurat.org/node/66856
+    2023-07-01:
+      title: Law No. 30 of 2023, art. 8 as replaced (Official Gazette No. 24 تابع of 15 June 2023, p. 6-7); the class above 900,000 EGP ends at 1,200,000 EGP
+      href: https://eta.gov.eg/sites/default/files/2024-03/law_no.30-2023.pdf
+  documentation: >-
+    Law No. 175 of 2023 prints the fifth class as "above 900,000 and not exceeding 1,000,000 EGP" while the
+    top class starts above 1,200,000 EGP; read, like Laws No. 30 of 2023 and No. 7 of 2024, as a class
+    ending at 1,200,000 EGP.
+brackets:
+  - threshold:
+      2020-07-01: 0
+    amount:
+      2020-07-01: 0
+  - threshold:
+      2020-07-01: 600000
+    amount:
+      2020-07-01: 1
+  - threshold:
+      2020-07-01: 700000
+    amount:
+      2020-07-01: 2
+  - threshold:
+      2020-07-01: 800000
+    amount:
+      2020-07-01: 3
+  - threshold:
+      2020-07-01: 900000
+    amount:
+      2020-07-01: 4
+  - threshold:
+      2020-07-01: 1000000
+      2023-07-01: null
+    amount:
+      2020-07-01: 5
+      2023-07-01: null

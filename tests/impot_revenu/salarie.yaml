@@ -1,0 +1,13 @@
+# Chaîne complète : salaire mensuel → cotisations → exonération personnelle → arrondi à 10 EGP → barème.
+
+- name: Employee paid 20,000 EGP a month in 2026
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2026: 240000
+  output:
+    # 240,000 - 12 x 1,837 - 20,000 = 197,956
+    revenu_net_imposable: 197956
+    # rounded to 197,950: 10 % of 15,000; 15 % of 15,000; 20 % of 127,950
+    impot_revenu: 29340

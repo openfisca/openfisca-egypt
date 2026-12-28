@@ -1,0 +1,29 @@
+description: Personal exemption of wage earners (art. 13, para. 1 of Law No. 91 of 2005), per year
+metadata:
+  unit: currency-EGP
+  reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 13 (Official Gazette No. 23 تابع of 9 June 2005)
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+    2013-09-01:
+      title: Law No. 11 of 2013, art. 1-2
+    2020-05-08:
+      title: Law No. 26 of 2020 (Official Gazette No. 19 تابع of 7 May 2020)
+      href: https://manshurat.org/node/66856
+    2023-07-01:
+      title: Law No. 30 of 2023, art. 13 as replaced (Official Gazette No. 24 تابع of 15 June 2023)
+      href: https://eta.gov.eg/sites/default/files/2024-03/law_no.30-2023.pdf
+    2024-03-01:
+      title: Law No. 7 of 2024, art. 2 (Official Gazette No. 7 مكرر (أ) of 21 February 2024; retyped copy of the Egyptian Tax Authority)
+      href: https://manshurat.org/content/tdyl-bd-hkm-qnwn-ldryb-l-ldkhl-blqnwn-rqm-7-lsn-2024
+values:
+  2005-07-01:
+    value: 4000
+  2013-09-01:
+    value: 7000
+  2020-05-08:
+    value: 9000
+  2023-07-01:
+    value: 15000
+  2024-03-01:
+    value: 20000
