@@ -1,0 +1,8 @@
+description: Ceiling on deducted association contributions and premiums of professionals, amount per year
+metadata:
+  unit: currency-EGP
+values:
+  2005-07-01:
+    value: 3000
+  2023-06-16:
+    value: 10000

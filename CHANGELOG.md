@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8.0
+
+* Non-wage income in total net income (art. 6 of Law No. 91 of 2005); wage income moves to the new variable
+  `revenu_net_salaires`, and `revenu_net_imposable` adds the four categories:
+  * commercial and industrial activities: net profit entered as computed (`benefice_commercial_industriel`;
+    the rules of art. 17-30 are not modelled);
+  * non-commercial professions (art. 32-35): gross income less actual costs when regular books are kept, otherwise
+    a flat 10 % (art. 35, parameter `impot_revenu.professions.frais_forfaitaires`); contributions to the
+    association's pension scheme and life and health premiums deducted up to 3,000 EGP a year, then, from Law
+    No. 30 of 2023 (in force 16 June 2023), up to 15 % of net income or 10,000 EGP, whichever is less (art. 33,
+    parameters `impot_revenu.professions.plafond_cotisations.montant` and `.taux`);
+  * built real estate: rents actually received under the Civil Code and for furnished units, less a flat 50 %
+    (art. 39 and 41, parameter `impot_revenu.foncier.abattement`).
+* Reading choices: each category is taken at zero at least (no offset of losses between categories, no carry
+  forward); "net taxable income" of art. 33 read as the net income of the profession before this deduction; the
+  law in force on 1 January applies to the year. Not modelled: the deduction of the built real estate tax from
+  the income tax (art. 45), agricultural land and rental values before Law No. 196 of 2008, exemptions of art. 36
+  (new professionals, authors), donations (art. 34).
+
 ## 0.7.0
 
 * Wages earned by a resident from entities other than the main employer (new input `salaire_autres_employeurs`):

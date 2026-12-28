@@ -1,0 +1,6 @@
+description: Ceiling on deducted association contributions and premiums of professionals, share of net taxable income
+metadata:
+  unit: /1
+values:
+  2023-06-16:
+    value: 0.15

@@ -10,8 +10,25 @@ class revenu_net_imposable(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Total annual net income subject to the schedule (wages only in this version), in EGP"
-    reference = "Law No. 91 of 2005, art. 6, 8 and 13"
+    label = "Total annual net income subject to the schedule of art. 8 (the four categories of art. 6), in EGP"
+    reference = "Law No. 91 of 2005, art. 6 and 8"
+
+    def formula(person, period, parameters):
+        # Each category is taken at zero at least: losses are not offset between categories in this version.
+        return (
+            person("revenu_net_salaires", period)
+            + max_(person("benefice_commercial_industriel", period), 0)
+            + person("revenu_net_professions", period)
+            + person("revenu_net_foncier", period)
+        )
+
+
+class revenu_net_salaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Net income from wages, after social insurance contributions, personal exemption and premiums, in EGP"
+    reference = "Law No. 91 of 2005, art. 9, 13 and 72 bis"
 
     def formula(person, period, parameters):
         salaire = person("salaire_de_base", period, options=[ADD])
