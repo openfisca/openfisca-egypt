@@ -83,3 +83,21 @@ class impot_revenu(Variable):
         arrondi = p.arrondi
         revenu = np.floor(person("revenu_net_imposable", period) / arrondi) * arrondi
         return impot_bareme_classes(revenu, p.bareme, p.classes, p.classe_superieure)
+
+
+class impot_temporaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Temporary additional tax of 5 % on income above one million EGP, in EGP per year"
+    reference = "Decree-law No. 44 of 2014, art. 1, as amended by Decree-law No. 96 of 2015, art. 3"
+    # Tax year 2014 only: the end date is not stated by either text (see the parameter description).
+    end = "2014-12-31"
+
+    def formula_2014_01_01(person, period, parameters):
+        # Same base as the schedule of art. 8 (total net income after the personal exemption, rounded down);
+        # not added to impot_revenu.
+        p = parameters(period).impot_revenu
+        arrondi = p.arrondi
+        revenu = np.floor(person("revenu_net_imposable", period) / arrondi) * arrondi
+        return p.impot_temporaire.taux * max_(revenu - p.impot_temporaire.seuil, 0)

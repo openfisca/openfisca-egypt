@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0
+
+* Temporary additional tax of 5 % on the part of income above one million EGP (Decree-law No. 44 of 2014,
+  art. 1, *Official Gazette* No. 22 مكرر (ج) of 4 June 2014), new variable `impot_temporaire` and parameters
+  `impot_revenu.impot_temporaire.seuil` and `.taux`, on the base of the schedule of art. 8; not added to
+  `impot_revenu`.
+* Tax year 2014 only. The end date is not stated: Decree-law No. 44 of 2014 set three years "from the current
+  tax period", Decree-law No. 96 of 2015 (art. 3) one year "from the current tax year"; the readings "2014
+  only", "2015 only" and "fiscal year 2015/16" all exist. The doctrine of the Egyptian Tax Authority has not
+  been read. Corporate profits, also covered by the decree-law, are not modelled.
+
 ## 0.4.0
 
 * Schedules of art. 8 of Law No. 91 of 2005 before July 2020, read in the *Official Gazette*: Law No. 91 of 2005
