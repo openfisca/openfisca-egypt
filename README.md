@@ -2,13 +2,16 @@
 
 OpenFisca model of the Egyptian tax and benefit system.
 
-Version 0.1 covers:
+Version 0.2 covers:
 
 - the **personal income tax** on wages (Law No. 91 of 2005): personal exemption (art. 13), schedule of
   art. 8 with the classes of total income, from July 2020 (Laws No. 26 of 2020, 30 of 2023, 175 of 2023
   and 7 of 2024);
 - the **social insurance contributions of employees** (Law No. 148 of 2019): contribution wage between a
-  floor and a ceiling, old age (9 %), end-of-service gratuity (1 %) and sickness (1 %) shares.
+  floor and a ceiling, old age (9 %), end-of-service gratuity (1 %) and sickness (1 %) shares;
+- the **social insurance contributions of employers** (same law), by category of employee: old age (12 %),
+  gratuity (1 %), work injury (1 % medical care, 0.5 % cash benefits, halved in the public sector), sickness
+  (3 % medical care, plus 0.25 % in the private sector), unemployment (1 %, not for the State administration).
 
 Every parameter value cites the text that sets it, read in the *Official Gazette* (الجريدة الرسمية) where
 available; the legal analysis is documented in the [Egypt Tax-Benefit Guide](https://public-policy-guides.github.io/egypt/).
