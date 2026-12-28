@@ -1,0 +1,6 @@
+description: "Employee, additional rate for a non-working wife or a wife without fixed income (table 1)"
+metadata:
+  unit: /1
+values:
+  2018-07-12:
+    value: 0.03

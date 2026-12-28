@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.0
+
+* Comprehensive health insurance contributions (Law No. 2 of 2018, art. 40 and tables 1-2, *Official Gazette*
+  pp. 46-47), for employees covered in their governorate, from 2020 on the contribution wage of Law No. 148 of
+  2019: employee 1 %, plus 3 % for a non-working wife or a wife without fixed income and 1 % for each dependant
+  or child; employer 4 % (3 % sickness, 1 % work injury), at least 50 EGP a month per employee.
+* New variables `conjointe_sans_revenu`, `nombre_personnes_a_charge_ash`, `cotisation_ash_salarie`,
+  `cotisation_ash_employeur`; they are not added to `cotisations_salariales` and `cotisations_patronales`.
+* Not modelled: the 7 % yearly rise of fixed amounts (note under table 4), whose scope and starting year the
+  law does not state; the other contributors of table 1 (self-employed, pensioners, Law No. 112 of 1980
+  workers with a family cap of 7 %); years before 2020.
+
 ## 0.2.0
 
 * Employer social insurance contributions (Law No. 148 of 2019, art. 19, 36, 46, 70, 85 and 86), from 2020:
