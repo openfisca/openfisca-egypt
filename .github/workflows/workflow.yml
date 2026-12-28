@@ -26,3 +26,52 @@ jobs:
           uv run yamllint -d relaxed tests openfisca_egypt/parameters
       - name: Test
         run: uv run openfisca test --country-package openfisca_egypt tests
+
+  check-version-and-changelog:
+    runs-on: ubuntu-24.04
+    needs: [ test ]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetch all the tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - name: Check version number and changelog have been updated
+        run: "${GITHUB_WORKSPACE}/.github/is-version-number-acceptable.sh"
+
+  # GitHub Actions has no halt option: this job tells `deploy` whether there is anything to publish.
+  check-for-functional-changes:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main' # Only on the `main` branch
+    needs: [ check-version-and-changelog ]
+    outputs:
+      status: ${{ steps.stop-early.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetch all the tags
+      - id: stop-early
+        run: if "${GITHUB_WORKSPACE}/.github/has-functional-changes.sh" ; then echo "status=success" >> $GITHUB_OUTPUT ; fi
+
+  deploy:
+    runs-on: ubuntu-24.04
+    needs: [ check-for-functional-changes ]
+    if: needs.check-for-functional-changes.outputs.status == 'success'
+    permissions:
+      contents: write # Push the version tag
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetch all the tags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v4
+      - name: Build the package
+        run: uv build
+      - name: Upload the package to PyPI
+        run: uv publish --token ${{ secrets.PYPI_TOKEN }}
+      - name: Publish a git tag
+        run: "${GITHUB_WORKSPACE}/.github/publish-git-tag.sh"
