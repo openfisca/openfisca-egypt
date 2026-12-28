@@ -1,0 +1,31 @@
+# Salaires d'autres employeurs que l'employeur principal : impôt final de 10 % sans déduction (art. 11) jusqu'en
+# 2023 ; dès le 1er janvier 2024 (loi 30/2023), retenue de 10 % à valoir (art. 72 bis) et intégration au barème.
+
+- name: Until 2023, wages from other employers bear a final tax of 10 %, outside the schedule
+  period: 2023
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2023: 0
+    salaire_autres_employeurs:
+      2023: 50000
+  output:
+    impot_autres_employeurs: 5000
+    retenue_autres_employeurs: 0
+    revenu_net_imposable: 0
+
+- name: From 2024, they join the base of art. 8 and the 10 % is withheld on account
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2026: 240000
+    salaire_autres_employeurs:
+      2026: 50000
+  output:
+    impot_autres_employeurs: 0
+    retenue_autres_employeurs: 5000
+    # 240,000 - 12 x 1,837 - 20,000 = 197,956 ; + 50,000 = 247,956
+    revenu_net_imposable: 247956
+    # rounded to 247,950: 10 % of 15,000; 15 % of 15,000; 20 % of 130,000; 22.5 % of 47,950
+    impot_revenu: 40538.75

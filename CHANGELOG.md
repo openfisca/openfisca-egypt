@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+* Wages earned by a resident from entities other than the main employer (new input `salaire_autres_employeurs`):
+  until 2023, final tax of 10 % without any deduction (art. 11 of Law No. 91 of 2005, as replaced by Law No. 11 of
+  2013, art. 2), variable `impot_autres_employeurs`, outside the schedule; from 1 January 2024, art. 11 is repealed
+  and the wages join the base of art. 8 settled by the main employer, after a 10 % withholding on account by the
+  other employers (art. 72 bis, Law No. 30 of 2023, art. 2, 8 and 10), variable `retenue_autres_employeurs`.
+  New parameter `impot_revenu.autres_employeurs.taux`.
+* Reading choice: the personal exemption and the insurance premiums are deducted from the main wage only; any
+  unused part is not carried to the wages from other employers.
+
 ## 0.6.0
 
 * Ceiling on the exempt contributions to private insurance funds and life, health and pension insurance premiums
