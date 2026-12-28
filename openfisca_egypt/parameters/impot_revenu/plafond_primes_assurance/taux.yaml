@@ -1,0 +1,6 @@
+description: Ceiling on exempt insurance contributions and premiums, share of net income
+metadata:
+  unit: /1
+values:
+  2005-07-01:
+    value: 0.15
