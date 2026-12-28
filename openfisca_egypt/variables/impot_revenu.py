@@ -20,6 +20,53 @@ class revenu_net_imposable(Variable):
         primes = person("primes_assurance_exonerees", period)
         return max_(salaire - cotisations - exoneration - primes, 0)
 
+    def formula_2024_01_01(person, period, parameters):
+        # Law No. 30 of 2023 repeals art. 11: wages from other employers join the base of art. 8 (art. 72 bis).
+        salaire = person("salaire_de_base", period, options=[ADD])
+        cotisations = person("cotisations_salariales", period, options=[ADD])
+        exoneration = parameters(period).impot_revenu.exoneration_personnelle
+        primes = person("primes_assurance_exonerees", period)
+        autres = person("salaire_autres_employeurs", period)
+        return max_(salaire - cotisations - exoneration - primes, 0) + autres
+
+
+class salaire_autres_employeurs(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Wages earned by a resident from entities other than the main employer, in EGP per year"
+    reference = "Law No. 91 of 2005, art. 11 (until 2023) and art. 72 bis (from 2024)"
+
+
+class impot_autres_employeurs(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Final tax of 10 % on wages from other employers, without deduction (art. 11), in EGP per year"
+    reference = "Law No. 91 of 2005, art. 11, as replaced by Law No. 11 of 2013, art. 2; repealed by Law No. 30 of 2023"
+
+    def formula_2005_07_01(person, period, parameters):
+        taux = parameters(period).impot_revenu.autres_employeurs.taux
+        return taux * person("salaire_autres_employeurs", period)
+
+    def formula_2024_01_01(person, period, parameters):
+        return person.empty_array()
+
+
+class retenue_autres_employeurs(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Withholding of 10 % on account by employers other than the main employer (art. 72 bis), credited "
+        "against the tax of art. 8 settled by the main employer, in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 72 bis, added by Law No. 30 of 2023, art. 8"
+
+    def formula_2024_01_01(person, period, parameters):
+        taux = parameters(period).impot_revenu.autres_employeurs.taux
+        return taux * person("salaire_autres_employeurs", period)
+
 
 class primes_assurance(Variable):
     value_type = float
