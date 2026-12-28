@@ -8,3 +8,5 @@
 * Employee social insurance contributions (Law No. 148 of 2019): contribution wage within the floor and ceiling,
   2020-2026; old age, end-of-service gratuity and sickness shares.
 * Test cases consistent with the Egypt Tax-Benefit Guide.
+* Release process: the CI checks that the version number and this changelog are updated when functional files
+  change, and publishes each new version on PyPI with a git tag when merged into `main`.
