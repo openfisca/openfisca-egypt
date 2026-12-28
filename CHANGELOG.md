@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+* Schedules of art. 8 of Law No. 91 of 2005 before July 2020, read in the *Official Gazette*: Law No. 91 of 2005
+  (10 / 15 / 20 % above 5,000 EGP), Decree-law No. 51 of 2011 (25 % above 10 million EGP), Law No. 11 of 2013
+  (brackets to 30,000 and 45,000 EGP, 25 % above 250,000 EGP), Decree-law No. 96 of 2015 (zero-rate band 6,500 EGP,
+  22.5 % above 200,000 EGP), Laws No. 82 of 2017 and 97 of 2018 (zero-rate band 7,200 then 8,000 EGP).
+* New parameter `impot_revenu.reduction`: reduction of the tax by 80 / 40 / 5 % (2017), then 85 / 45 / 7.5 % (2018)
+  according to the highest bracket reached, none above 200,000 EGP.
+* Rounding of total net income down to ten pounds from 2005.
+* Not modelled: the temporary tax of 5 % above 1 million EGP (Decree-law No. 44 of 2014, end date not stated),
+  contributions of Law No. 79 of 1975 before 2020, the year 2005 (Law No. 157 of 1981 on 1 January).
+
 ## 0.3.0
 
 * Comprehensive health insurance contributions (Law No. 2 of 2018, art. 40 and tables 1-2, *Official Gazette*

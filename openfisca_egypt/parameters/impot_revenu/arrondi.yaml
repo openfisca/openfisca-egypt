@@ -2,8 +2,8 @@ description: Total annual net income is rounded down to this multiple (art. 8)
 metadata:
   unit: currency-EGP
   reference:
-    2015-08-21:
-      title: Decree-law No. 96 of 2015, art. 1; repeated by the later replacements of art. 8
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 8; repeated by each replacement of art. 8 (Decree-law No. 51 of 2011, Law No. 11 of 2013, Decree-law No. 96 of 2015, Law No. 82 of 2017 and later)
 values:
-  2015-08-21:
+  2005-07-01:
     value: 10

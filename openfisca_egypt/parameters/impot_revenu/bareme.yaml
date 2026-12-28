@@ -1,9 +1,23 @@
-description: Schedule of art. 8 of Law No. 91 of 2005, for total annual net income up to 600,000 EGP
+description: Schedule of art. 8 of Law No. 91 of 2005 (from July 2020, for total annual net income up to 600,000 EGP)
 metadata:
   type: marginal_rate
   threshold_unit: currency-EGP
   rate_unit: /1
   reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 7-8 (Official Gazette No. 23 تابع of 9 June 2005, p. 11); wages from 1 July 2005
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+    2011-07-01:
+      title: Decree-law No. 51 of 2011, art. 12 (Official Gazette No. 25 مكرر (ب) of 28 June 2011, p. 29); from 1 July 2011
+    2013-06-01:
+      title: Law No. 11 of 2013, art. 1-2 (Official Gazette No. 20 مكرر of 18 May 2013, p. 2-3); wages from 1 June 2013
+    2015-08-21:
+      title: Decree-law No. 96 of 2015, art. 1 (Official Gazette No. 34 تابع of 20 August 2015, p. 3-4)
+      href: https://www.eta.gov.eg/sites/default/files/2024-03/law_no.96-2015.pdf
+    2017-07-01:
+      title: Law No. 82 of 2017, art. 1 (Official Gazette No. 24 مكرر (ج) of 21 June 2017, p. 12); wages from 1 July 2017
+    2018-07-01:
+      title: Law No. 97 of 2018 (Official Gazette No. 25 مكرر of 23 June 2018, p. 5-6); wages from 1 July 2018
     2020-07-01:
       title: Law No. 26 of 2020, art. 8 as replaced (Official Gazette No. 19 تابع of 7 May 2020, p. 10-12); wages from 1 July 2020
       href: https://manshurat.org/node/66856
@@ -17,39 +31,61 @@ metadata:
       title: Law No. 7 of 2024, art. 1-2 (Official Gazette No. 7 مكرر (أ) of 21 February 2024, p. 3-4; read in the retyped copy of the Egyptian Tax Authority); wages from 1 March 2024
       href: https://manshurat.org/content/tdyl-bd-hkm-qnwn-ldryb-l-ldkhl-blqnwn-rqm-7-lsn-2024
   documentation: >-
-    Schedules before July 2020 (2005-2015 schedules, tax reduction of 2017-2018) are not yet coded.
+    The 25 % bracket of Decree-law No. 101 of 2012 (above 1,000,000 EGP) was never applied: Law No. 11 of 2013
+    postponed it and replaced art. 8 at once. The temporary tax of 5 % above 1,000,000 EGP (Decree-law No. 44 of
+    2014, limited by Decree-law No. 96 of 2015) is not in this schedule.
 brackets:
   - threshold:
-      2020-07-01: 0
+      2005-07-01: 0
     rate:
-      2020-07-01: 0
+      2005-07-01: 0
   - threshold:
+      2005-07-01: 5000
+      2015-08-21: 6500
+      2017-07-01: 7200
+      2018-07-01: 8000
       2020-07-01: 15000
       2023-07-01: 21000
       2023-10-31: null
     rate:
+      2005-07-01: 0.10
       2020-07-01: 0.025
       2023-10-31: null
   - threshold:
-      2020-07-01: 30000
+      2005-07-01: 20000
+      2013-06-01: 30000
       2024-03-01: 40000
     rate:
+      2005-07-01: 0.15
       2020-07-01: 0.10
   - threshold:
-      2020-07-01: 45000
+      2005-07-01: 40000
+      2013-06-01: 45000
       2024-03-01: 55000
     rate:
+      2005-07-01: 0.20
       2020-07-01: 0.15
   - threshold:
+      2005-07-01: null
+      2011-07-01: 10000000
+      2013-06-01: 250000
+      2015-08-21: 200000
       2020-07-01: 60000
       2024-03-01: 70000
     rate:
+      2005-07-01: null
+      2011-07-01: 0.25
+      2015-08-21: 0.225
       2020-07-01: 0.20
   - threshold:
+      2005-07-01: null
       2020-07-01: 200000
     rate:
+      2005-07-01: null
       2020-07-01: 0.225
   - threshold:
+      2005-07-01: null
       2020-07-01: 400000
     rate:
+      2005-07-01: null
       2020-07-01: 0.25

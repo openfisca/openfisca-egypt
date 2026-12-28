@@ -1,0 +1,46 @@
+description: >-
+  Tax reduction of art. 8 (Laws No. 82 of 2017 and 97 of 2018), as a share of the tax due, granted once
+  according to the highest bracket the taxpayer reaches; none in the top bracket (above 200,000 EGP)
+metadata:
+  type: single_amount
+  threshold_unit: currency-EGP
+  amount_unit: /1
+  reference:
+    2017-07-01:
+      title: Law No. 82 of 2017, art. 1 (Official Gazette No. 24 مكرر (ج) of 21 June 2017, p. 12); wages from 1 July 2017
+    2018-07-01:
+      title: Law No. 97 of 2018 (Official Gazette No. 25 مكرر of 23 June 2018, p. 5-6); wages from 1 July 2018
+    2020-07-01:
+      title: Law No. 26 of 2020 replaces art. 8 with the schedule by classes; wages from 1 July 2020
+      href: https://manshurat.org/node/66856
+  documentation: >-
+    The upper limit of each bracket belongs to it ("أكثر من 7200 جنيه حتى 30000 جنيه"); the implementing
+    regulations, which the law charges with the method of computation, are not read.
+brackets:
+  - threshold:
+      2017-07-01: 0
+      2020-07-01: null
+    amount:
+      2017-07-01: 0.80
+      2018-07-01: 0.85
+      2020-07-01: null
+  - threshold:
+      2017-07-01: 30000
+      2020-07-01: null
+    amount:
+      2017-07-01: 0.40
+      2018-07-01: 0.45
+      2020-07-01: null
+  - threshold:
+      2017-07-01: 45000
+      2020-07-01: null
+    amount:
+      2017-07-01: 0.05
+      2018-07-01: 0.075
+      2020-07-01: null
+  - threshold:
+      2017-07-01: 200000
+      2020-07-01: null
+    amount:
+      2017-07-01: 0
+      2020-07-01: null
