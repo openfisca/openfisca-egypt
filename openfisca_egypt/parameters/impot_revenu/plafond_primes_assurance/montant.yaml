@@ -1,0 +1,8 @@
+description: Ceiling on exempt insurance contributions and premiums, amount per year
+metadata:
+  unit: currency-EGP
+values:
+  2005-07-01:
+    value: 3000
+  2014-07-01:
+    value: 10000

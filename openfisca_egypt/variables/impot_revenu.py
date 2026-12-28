@@ -1,7 +1,7 @@
 import numpy as np
 
 from openfisca_core.errors import ParameterNotFoundError
-from openfisca_core.model_api import ADD, YEAR, Variable, max_
+from openfisca_core.model_api import ADD, YEAR, Variable, max_, min_
 
 from openfisca_egypt.entities import Person
 
@@ -17,7 +17,53 @@ class revenu_net_imposable(Variable):
         salaire = person("salaire_de_base", period, options=[ADD])
         cotisations = person("cotisations_salariales", period, options=[ADD])
         exoneration = parameters(period).impot_revenu.exoneration_personnelle
-        return max_(salaire - cotisations - exoneration, 0)
+        primes = person("primes_assurance_exonerees", period)
+        return max_(salaire - cotisations - exoneration - primes, 0)
+
+
+class primes_assurance(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Contributions to private insurance funds and life, health and pension insurance premiums paid for the "
+        "wage earner, spouse and minor children, in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 13, items 3-4"
+
+
+class primes_assurance_exonerees(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Exempt part of the insurance contributions and premiums (art. 13, last paragraph), in EGP per year"
+    reference = "Law No. 91 of 2005, art. 13, last paragraph, as replaced by Decree-law No. 53 of 2014, art. 1"
+
+    # « Net income » read as the wage net of social insurance contributions, before the personal exemption.
+    # The law in force on 1 January applies to the year: the ceiling of July 2014 applies from 2015.
+
+    def formula_2005_07_01(person, period, parameters):
+        p = parameters(period).impot_revenu.plafond_primes_assurance
+        plafond = max_(p.taux * person("salaire_net_art13", period), p.montant)  # « whichever is greater »
+        return min_(person("primes_assurance", period), plafond)
+
+    def formula_2014_07_01(person, period, parameters):
+        p = parameters(period).impot_revenu.plafond_primes_assurance
+        plafond = min_(p.taux * person("salaire_net_art13", period), p.montant)  # « whichever is less »
+        return min_(person("primes_assurance", period), plafond)
+
+
+class salaire_net_art13(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Annual wage net of social insurance contributions, base of the ceiling of art. 13, in EGP"
+    reference = "Law No. 91 of 2005, art. 13"
+
+    def formula(person, period, parameters):
+        salaire = person("salaire_de_base", period, options=[ADD])
+        cotisations = person("cotisations_salariales", period, options=[ADD])
+        return max_(salaire - cotisations, 0)
 
 
 def impot_bareme_classes(revenu, bareme, classes, classe_superieure):

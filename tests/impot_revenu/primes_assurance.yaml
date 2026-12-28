@@ -1,0 +1,68 @@
+# Plafond des cotisations et primes d'assurance exonérées (art. 13, dernier alinéa) : 15 % du revenu net ou
+# 3 000 EGP, le plus grand, jusqu'en juin 2014 ; 15 % ou 10 000 EGP, le plus petit, dès juillet 2014
+# (décret-loi 53/2014). Loi au 1er janvier : 2014 suit encore l'ancienne règle.
+
+- name: Before July 2014, the ceiling is the greater of 15 % of net wage and 3,000 EGP
+  period: 2013
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2013: 12000
+    primes_assurance:
+      2013: 5000
+  output:
+    salaire_net_art13: 12000
+    # max(1,800, 3,000) = 3,000
+    primes_assurance_exonerees: 3000
+
+- name: Year 2014 follows the law in force on 1 January
+  period: 2014
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2014: 100000
+    primes_assurance:
+      2014: 20000
+  output:
+    # max(15,000, 3,000) = 15,000
+    primes_assurance_exonerees: 15000
+
+- name: From 2015, the ceiling is the lesser of 15 % of net wage and 10,000 EGP (low wage)
+  period: 2015
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2015: 12000
+    primes_assurance:
+      2015: 5000
+  output:
+    # min(1,800, 10,000) = 1,800
+    primes_assurance_exonerees: 1800
+
+- name: Premiums below the ceiling are exempt in full
+  period: 2015
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2015: 100000
+    primes_assurance:
+      2015: 4000
+  output:
+    primes_assurance_exonerees: 4000
+
+- name: Employee paid 20,000 EGP a month in 2026 with 12,000 EGP of premiums
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2026: 240000
+    primes_assurance:
+      2026: 12000
+  output:
+    # 240,000 - 12 x 1,837 = 217,956 ; min(32,693.4, 10,000) = 10,000
+    salaire_net_art13: 217956
+    primes_assurance_exonerees: 10000
+    # 217,956 - 20,000 - 10,000 = 187,956
+    revenu_net_imposable: 187956
+    # rounded to 187,950: 10 % of 15,000; 15 % of 15,000; 20 % of 117,950
+    impot_revenu: 27340

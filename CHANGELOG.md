@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0
+
+* Ceiling on the exempt contributions to private insurance funds and life, health and pension insurance premiums
+  (art. 13, items 3-4 and last paragraph, of Law No. 91 of 2005): 15 % of net income or 3,000 EGP, whichever is
+  greater; from 1 July 2014, 15 % or 10,000 EGP, whichever is less (Decree-law No. 53 of 2014, art. 1,
+  *Official Gazette* No. 26 مكرر (أ) of 30 June 2014, p. 3). New input `primes_assurance`, variables
+  `primes_assurance_exonerees` (deducted in `revenu_net_imposable`) and `salaire_net_art13`, parameters
+  `impot_revenu.plafond_primes_assurance.taux` and `.montant`.
+* Reading choices: "net income" is the wage net of social insurance contributions, before the personal exemption;
+  the law in force on 1 January applies to the year, so the July 2014 ceiling applies from 2015.
+
 ## 0.5.0
 
 * Temporary additional tax of 5 % on the part of income above one million EGP (Decree-law No. 44 of 2014,
