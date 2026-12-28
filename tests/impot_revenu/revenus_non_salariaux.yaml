@@ -1,0 +1,74 @@
+# Revenus non salariaux (art. 6) : bénéfice commercial et industriel saisi net, professions non commerciales
+# (frais réels ou 10 % forfaitaires, cotisations et primes plafonnées, art. 33 et 35), loyers d'immeubles bâtis
+# moins 50 % (art. 39 et 41).
+
+- name: Professional without regular books in 2015, flat 10 % costs and 3,000 EGP ceiling
+  period: 2015
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2015: 100000
+    cotisations_primes_professions:
+      2015: 5000
+  output:
+    revenu_professions_avant_cotisations: 90000
+    cotisations_primes_professions_deduites: 3000
+    revenu_net_professions: 87000
+    revenu_net_imposable: 87000
+
+- name: Professional with regular books in 2026, ceiling of 15 % or 10,000 EGP, whichever is less
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2026: 100000
+    frais_professions_non_commerciales:
+      2026: 40000
+    comptabilite_reguliere:
+      2026: true
+    cotisations_primes_professions:
+      2026: 12000
+  output:
+    revenu_professions_avant_cotisations: 60000
+    # min(9,000, 10,000) = 9,000
+    cotisations_primes_professions_deduites: 9000
+    revenu_net_professions: 51000
+
+- name: Year 2023 keeps the 3,000 EGP ceiling (law in force on 1 January)
+  period: 2023
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2023: 100000
+    cotisations_primes_professions:
+      2023: 12000
+  output:
+    cotisations_primes_professions_deduites: 3000
+
+- name: Wages, business profit and rents add up in total net income in 2026
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2026: 240000
+    benefice_commercial_industriel:
+      2026: 50000
+    loyers_immeubles_batis:
+      2026: 24000
+  output:
+    revenu_net_foncier: 12000
+    # 197,956 (wages, see salarie.yaml) + 50,000 + 12,000 = 259,956
+    revenu_net_imposable: 259956
+    # rounded to 259,950: 10 % of 15,000; 15 % of 15,000; 20 % of 130,000; 22.5 % of 59,950
+    impot_revenu: 43238.75
+
+- name: A business loss is not offset against wages in this version
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base:
+      2026: 240000
+    benefice_commercial_industriel:
+      2026: -50000
+  output:
+    revenu_net_imposable: 197956

@@ -1,0 +1,10 @@
+description: Flat costs deducted from the gross income of a professional who keeps no regular books (art. 35)
+metadata:
+  unit: /1
+  reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 35 (Official Gazette No. 23 تابع of 9 June 2005, p. 22-25)
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+values:
+  2005-07-01:
+    value: 0.10

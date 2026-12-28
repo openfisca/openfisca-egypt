@@ -1,0 +1,14 @@
+description: >-
+  Flat deduction for all costs from the rents actually received for built property let under the Civil Code
+  (art. 39) and for furnished units (art. 41)
+metadata:
+  unit: /1
+  reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 39 and 41 (Official Gazette No. 23 تابع of 9 June 2005, p. 25-29)
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+    2013-07-01:
+      title: Law No. 196 of 2008, art. 2, rewriting art. 37 and 39 (built property let under the Civil Code and furnished units only), applied from 1 July 2013 under Decree-law No. 117 of 2014, art. 1
+values:
+  2005-07-01:
+    value: 0.5
