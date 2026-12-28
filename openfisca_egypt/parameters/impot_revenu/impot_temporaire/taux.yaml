@@ -1,0 +1,8 @@
+description: Rate of the temporary additional tax on the part of income above the threshold
+metadata:
+  unit: /1
+values:
+  2014-01-01:
+    value: 0.05
+  2015-01-01:
+    value: null

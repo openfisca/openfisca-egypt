@@ -1,0 +1,8 @@
+description: Threshold of annual income above which the temporary additional tax is due
+metadata:
+  unit: currency-EGP
+values:
+  2014-01-01:
+    value: 1000000
+  2015-01-01:
+    value: null
