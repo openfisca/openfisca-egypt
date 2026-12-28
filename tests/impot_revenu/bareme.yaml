@@ -1,0 +1,65 @@
+# Cas types de l'impôt sur le revenu, barème de l'art. 8 de la loi 91/2005 (revenu net annuel donné en entrée).
+# Valeurs attendues calculées à la main d'après les tableaux du guide (income-tax, @tbl-it-2020, @tbl-it-2023,
+# @tbl-it-2023-classes, @tbl-it-2024).
+
+- name: Guide example, schedule of Law No. 175 of 2023, net income 100,000 EGP
+  period: 2024
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 100000
+  output:
+    # 0 to 30,000; 10 % of 15,000; 15 % of 15,000; 20 % of 40,000
+    impot_revenu: 11750
+
+- name: Law No. 7 of 2024, net income 100,000 EGP
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 100000
+  output:
+    # 0 to 40,000; 10 % of 15,000; 15 % of 15,000; 20 % of 30,000
+    impot_revenu: 9750
+
+- name: Law No. 7 of 2024, net income 600,000 EGP (still in the general schedule)
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 600000
+  output:
+    impot_revenu: 124750
+
+- name: Law No. 7 of 2024, net income 650,000 EGP (first class, 10 % from the first pound)
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 650000
+  output:
+    # 10 % of 55,000; 15 % of 15,000; 20 % of 130,000; 22.5 % of 200,000; 25 % of 250,000
+    impot_revenu: 141250
+
+- name: Law No. 7 of 2024, net income 1,000,000 EGP (class 900,000 to 1,200,000)
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 1000000
+  output:
+    # 22.5 % of 400,000; 25 % of 600,000
+    impot_revenu: 240000
+
+- name: Law No. 7 of 2024, net income 1,500,000 EGP (top class)
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 1500000
+  output:
+    # 25 % of 1,200,000; 27.5 % of 300,000
+    impot_revenu: 382500
+
+- name: Law No. 26 of 2020, net income 750,000 EGP (guide reading of the 2020 classes)
+  period: 2021
+  absolute_error_margin: 0.01
+  input:
+    revenu_net_imposable: 750000
+  output:
+    # 10 % of 45,000; 15 % of 15,000; 20 % of 140,000; 22.5 % of 200,000; 25 % of 350,000
+    impot_revenu: 167250

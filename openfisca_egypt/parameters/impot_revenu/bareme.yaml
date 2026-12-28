@@ -1,0 +1,55 @@
+description: Schedule of art. 8 of Law No. 91 of 2005, for total annual net income up to 600,000 EGP
+metadata:
+  type: marginal_rate
+  threshold_unit: currency-EGP
+  rate_unit: /1
+  reference:
+    2020-07-01:
+      title: Law No. 26 of 2020, art. 8 as replaced (Official Gazette No. 19 تابع of 7 May 2020, p. 10-12); wages from 1 July 2020
+      href: https://manshurat.org/node/66856
+    2023-07-01:
+      title: Law No. 30 of 2023, art. 8 as replaced (Official Gazette No. 24 تابع of 15 June 2023, p. 6-7); wages from July 2023
+      href: https://eta.gov.eg/sites/default/files/2024-03/law_no.30-2023.pdf
+    2023-10-31:
+      title: Law No. 175 of 2023, art. 1 (Official Gazette No. 43 مكرر (ج) of 30 October 2023, p. 2-3); 2.5 % bracket removed
+      href: https://manshurat.org/content/tdyl-bd-hkm-qnwn-ldryb-l-ldkhl-blqnwn-rqm-175-lsn-2023
+    2024-03-01:
+      title: Law No. 7 of 2024, art. 1-2 (Official Gazette No. 7 مكرر (أ) of 21 February 2024, p. 3-4; read in the retyped copy of the Egyptian Tax Authority); wages from 1 March 2024
+      href: https://manshurat.org/content/tdyl-bd-hkm-qnwn-ldryb-l-ldkhl-blqnwn-rqm-7-lsn-2024
+  documentation: >-
+    Schedules before July 2020 (2005-2015 schedules, tax reduction of 2017-2018) are not yet coded.
+brackets:
+  - threshold:
+      2020-07-01: 0
+    rate:
+      2020-07-01: 0
+  - threshold:
+      2020-07-01: 15000
+      2023-07-01: 21000
+      2023-10-31: null
+    rate:
+      2020-07-01: 0.025
+      2023-10-31: null
+  - threshold:
+      2020-07-01: 30000
+      2024-03-01: 40000
+    rate:
+      2020-07-01: 0.10
+  - threshold:
+      2020-07-01: 45000
+      2024-03-01: 55000
+    rate:
+      2020-07-01: 0.15
+  - threshold:
+      2020-07-01: 60000
+      2024-03-01: 70000
+    rate:
+      2020-07-01: 0.20
+  - threshold:
+      2020-07-01: 200000
+    rate:
+      2020-07-01: 0.225
+  - threshold:
+      2020-07-01: 400000
+    rate:
+      2020-07-01: 0.25

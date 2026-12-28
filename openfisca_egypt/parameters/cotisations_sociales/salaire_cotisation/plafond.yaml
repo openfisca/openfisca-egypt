@@ -1,0 +1,32 @@
+description: Ceiling of the monthly contribution wage
+metadata:
+  unit: currency-EGP
+  period: month
+  reference:
+    2020-01-01:
+      title: Prime Minister's decree No. 2437 of 2021, implementing regulations of Law No. 148 of 2019, art. 53 (Official Gazette No. 38 مكرر (ب) of 28 September 2021)
+      href: https://manshurat.org/node/74436
+    2021-01-01:
+      title: National Organization for Social Insurance, notice of 4 January 2022 (administrative notice, not a published decree)
+      href: https://www.nosi.gov.eg/ar/News/Pages/4-1-2022.aspx
+    2023-01-01:
+      title: National Organization for Social Insurance, notice of 17 December 2023 (administrative notice)
+      href: https://www.nosi.gov.eg/ar/News/Pages/2023-12-17.aspx
+    2025-01-01:
+      title: National Organization for Social Insurance, notice of 30 November 2025 (administrative notice)
+      href: https://www.nosi.gov.eg/ar/News/Pages/2025-11-30.aspx
+values:
+  2020-01-01:
+    value: 7000
+  2021-01-01:
+    value: 8100
+  2022-01-01:
+    value: 9400
+  2023-01-01:
+    value: 10900
+  2024-01-01:
+    value: 12600
+  2025-01-01:
+    value: 14500
+  2026-01-01:
+    value: 16700
