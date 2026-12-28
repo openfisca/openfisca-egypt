@@ -1,0 +1,36 @@
+# Assurance santé universelle (loi 2/2018, tableaux 1-2) : assiette = salaire de cotisation de la loi 148/2019.
+
+- name: Covered employee above the ceiling in 2026, wife without income and two children
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+    affilie_assurance_sante_universelle: true
+    conjointe_sans_revenu: true
+    nombre_personnes_a_charge_ash: 2
+  output:
+    # 16,700 × (1 % + 3 % + 2 × 1 %) = 1,002 ; employer 4 % = 668
+    cotisation_ash_salarie: 1002
+    cotisation_ash_employeur: 668
+
+- name: Covered employee at the floor in 2020 (employer minimum of 50 EGP)
+  period: 2020-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 800
+    affilie_assurance_sante_universelle: true
+  output:
+    salaire_cotisation: 1000
+    cotisation_ash_salarie: 10
+    # 4 % × 1,000 = 40 < 50
+    cotisation_ash_employeur: 50
+
+- name: Employee outside the system
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    salaire_de_base: 20000
+    conjointe_sans_revenu: true
+  output:
+    cotisation_ash_salarie: 0
+    cotisation_ash_employeur: 0

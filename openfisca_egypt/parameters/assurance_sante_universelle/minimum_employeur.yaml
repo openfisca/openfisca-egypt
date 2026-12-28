@@ -1,0 +1,6 @@
+description: "Employer, minimum contribution per month (table 2); the 7 % yearly rise of the note under table 4 is not applied"
+metadata:
+  unit: currency-EGP
+values:
+  2018-07-12:
+    value: 50
