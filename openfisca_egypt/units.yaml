@@ -25,3 +25,8 @@
   label:
     one: day
     other: days
+- name: rank
+  label:
+    one: rank
+    other: ranks
+  label_ar: "مرتبة"

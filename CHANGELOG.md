@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1
+
+* Metadata only: bracket values of `impot_revenu.bareme`, `.classes` and `.reduction` written as `{value: x}`
+  (the short form `date: value` is refused by json-model 5.2.0, so the parameter explorer could not be built);
+  unit `rank` (used by `impot_revenu.classes`) declared in `units.yaml`. No change in values.
+
 ## 0.9.0
 
 * Donations deducted from the net income of non-commercial professions (art. 34 of Law No. 91 of 2005, read on the
