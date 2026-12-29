@@ -52,14 +52,61 @@ class revenu_net_professions(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Net income of non-commercial professions (art. 33-35), in EGP per year"
-    reference = "Law No. 91 of 2005, art. 33 and 35, as amended by Law No. 30 of 2023"
+    label = "Net taxable income of non-commercial professions (art. 33-36), in EGP per year"
+    reference = "Law No. 91 of 2005, art. 33-36, as amended by Laws No. 11 of 2013 and 30 of 2023"
+
+    def formula(person, period, parameters):
+        net = person("revenu_professions_avant_exoneration", period)
+        return net - person("revenu_professions_exonere", period)
+
+
+class revenu_professions_avant_exoneration(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Net income of non-commercial professions after donations, before the exemption of art. 36, in EGP"
+    reference = "Law No. 91 of 2005, art. 33-35"
 
     def formula(person, period, parameters):
         recettes = person("recettes_professions_non_commerciales", period)
         net = person("revenu_professions_avant_dons", period)
         dons = person("dons_professions_deduits", period)
         return max_(net - dons, 0) * (recettes > 0)
+
+
+class exoneration_debut_activite(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Professional registered as an active member of a professional association in the field, within the "
+        "exemption period of art. 36, item 5 (three years from the start of practice, extended by the training, "
+        "public service and military periods; one year if graduated more than fifteen years before)"
+    )
+    reference = "Law No. 91 of 2005, art. 36, item 5"
+
+
+class revenu_professions_exonere(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Income of non-commercial professions exempted in the first years of practice (art. 36, item 5), in EGP"
+    reference = (
+        "Law No. 91 of 2005, art. 36, item 5 (Official Gazette No. 23 تابع of 9 June 2005, p. 25), replaced by "
+        "Law No. 11 of 2013, art. 2"
+    )
+
+    # 2005 text: the income is exempt, without ceiling, on condition of practising alone (or with exempt partners);
+    # the condition is part of the input exoneration_debut_activite.
+    def formula_2005_07_01(person, period, parameters):
+        net = person("revenu_professions_avant_exoneration", period)
+        return net * person("exoneration_debut_activite", period)
+
+    # Law No. 11 of 2013 (tax period 2013): net income exempt up to 50,000 EGP a year.
+    def formula_2013_01_01(person, period, parameters):
+        net = person("revenu_professions_avant_exoneration", period)
+        plafond = parameters(period).impot_revenu.professions.plafond_exoneration_debut_activite
+        return min_(net, plafond) * person("exoneration_debut_activite", period)
 
 
 class revenu_professions_avant_dons(Variable):
