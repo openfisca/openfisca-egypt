@@ -1,0 +1,13 @@
+description: >-
+  Ceiling of the donations and grants to registered Egyptian associations and foundations, educational
+  institutions and hospitals under government supervision and Egyptian scientific research institutions,
+  deducted from the net income of non-commercial professions, as a share of that net annual income (art. 34)
+metadata:
+  unit: /1
+  reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 34 (Official Gazette No. 23 تابع of 9 June 2005, p. 24); unchanged in the consolidated text (manshurat, 2026)
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+values:
+  2005-07-01:
+    value: 0.10
