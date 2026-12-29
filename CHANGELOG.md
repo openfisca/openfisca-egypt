@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+* Add `openfisca_egypt/units.yaml`, the units used by the parameters (`/1`, `currency-EGP`) and the time units,
+  required by the OpenFisca explorer (json-model).
+
 ## 0.8.0
 
 * Non-wage income in total net income (art. 6 of Law No. 91 of 2005); wage income moves to the new variable

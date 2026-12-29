@@ -1,0 +1,27 @@
+- name: /1
+  label:
+    one: percent
+    other: percent
+  ratio: true
+  short_label: "%"
+  label_ar: "نسبة مئوية"
+  short_label_ar: "%"
+- name: currency-EGP
+  label:
+    one: Egyptian pound
+    other: Egyptian pounds
+  short_label: EGP
+  label_ar: "جنيه مصري"
+  short_label_ar: "ج.م"
+- name: year
+  label:
+    one: year
+    other: years
+- name: month
+  label:
+    one: month
+    other: months
+- name: day
+  label:
+    one: day
+    other: days
