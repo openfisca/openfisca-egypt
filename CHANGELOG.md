@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.2
+
+* Metadata only: references for `impot_revenu.classe_superieure.seuil` (Law No. 26 of 2020, Law No. 30 of 2023)
+  and `impot_revenu.impot_temporaire.seuil` / `.taux` (Decree-laws No. 44 of 2014 and No. 96 of 2015), and a title
+  (`index.yaml`) for the node `impot_revenu.autres_employeurs`.
+
 ## 0.8.1
 
 * Add `openfisca_egypt/units.yaml`, the units used by the parameters (`/1`, `currency-EGP`) and the time units,
