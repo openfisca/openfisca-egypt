@@ -1,0 +1,12 @@
+description: >-
+  Annual ceiling of the net income exempted for professionals registered as active members of a professional
+  association, during the first years of practice (art. 36, item 5); no ceiling before the tax period 2013
+metadata:
+  unit: currency-EGP
+  reference:
+    2013-01-01:
+      title: Law No. 11 of 2013, art. 2, replacing art. 36, item 5 (Official Gazette No. 20 مكرر of 18 May 2013, p. 4); provisions on non-commercial professions applied from the tax period 2013 (art. 1, item 3)
+      href: https://www.eta.gov.eg/sites/default/files/2024-03/law_no.11-2013.pdf
+values:
+  2013-01-01:
+    value: 50000

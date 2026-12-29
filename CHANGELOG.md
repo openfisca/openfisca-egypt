@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.0
+
+* Exemption of professionals in their first years of practice (art. 36, item 5 of Law No. 91 of 2005), new input
+  `exoneration_debut_activite` (registered active member of a professional association, within the exemption period):
+  - 2005 text (*Official Gazette* No. 23 تابع of 9 June 2005, p. 25): income exempt without ceiling, on condition of
+    practising alone (condition included in the input);
+  - Law No. 11 of 2013, art. 2 (*Official Gazette* No. 20 مكرر of 18 May 2013), applied from the tax period 2013
+    (art. 1, item 3): net income exempt up to 50,000 EGP a year (parameter
+    `impot_revenu.professions.plafond_exoneration_debut_activite`).
+* New variables `revenu_professions_avant_exoneration` and `revenu_professions_exonere`; `revenu_net_professions`
+  subtracts the exempt income.
+* Not modelled: items 1 (educational establishments, repealed by Law No. 114 of 2008) and 2-4 (income of authors and
+  translators, university teaching material, plastic artists), exempt income that is simply not entered.
+
 ## 0.10.0
 
 * Real estate taxes paid (art. 45 of Law No. 91 of 2005), new input `impots_fonciers_payes`:

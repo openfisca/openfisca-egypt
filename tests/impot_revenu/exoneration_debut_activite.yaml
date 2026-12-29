@@ -1,0 +1,63 @@
+# Exonération des débuts d'activité des professions libérales (art. 36, 5° de la loi 91/2005) : revenu entièrement
+# exonéré jusqu'en 2012 ; revenu net exonéré dans la limite de 50 000 EGP par an depuis l'exercice 2013 (loi 11/2013).
+
+- name: 2010, professional in the exemption period, whole income exempt
+  period: 2010
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2010: 100000
+    exoneration_debut_activite:
+      2010: true
+  output:
+    # flat 10 % costs
+    revenu_professions_avant_exoneration: 90000
+    revenu_professions_exonere: 90000
+    revenu_net_professions: 0
+
+- name: 2013, exemption capped at 50,000 EGP (Law No. 11 of 2013)
+  period: 2013
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2013: 100000
+    exoneration_debut_activite:
+      2013: true
+  output:
+    revenu_professions_avant_exoneration: 90000
+    revenu_professions_exonere: 50000
+    revenu_net_professions: 40000
+
+- name: 2026, regular books, net income below the ceiling partly taxed
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2026: 150000
+    frais_professions_non_commerciales:
+      2026: 40000
+    comptabilite_reguliere:
+      2026: true
+    exoneration_debut_activite:
+      2026: true
+  output:
+    revenu_professions_avant_exoneration: 110000
+    revenu_professions_exonere: 50000
+    revenu_net_professions: 60000
+    revenu_net_imposable: 60000
+    # 15,000 x 10 % + 5,000 x 15 % = 2,250
+    impot_revenu: 2250
+
+- name: 2026, same professional outside the exemption period
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2026: 150000
+    frais_professions_non_commerciales:
+      2026: 40000
+    comptabilite_reguliere:
+      2026: true
+  output:
+    revenu_professions_exonere: 0
+    revenu_net_professions: 110000
