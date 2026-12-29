@@ -18,29 +18,48 @@ metadata:
     regulations, which the law charges with the method of computation, are not read.
 brackets:
   - threshold:
-      2017-07-01: 0
-      2020-07-01: null
+      2017-07-01:
+        value: 0
+      2020-07-01:
+        value: null
     amount:
-      2017-07-01: 0.80
-      2018-07-01: 0.85
-      2020-07-01: null
+      2017-07-01:
+        value: 0.80
+      2018-07-01:
+        value: 0.85
+      2020-07-01:
+        value: null
   - threshold:
-      2017-07-01: 30000
-      2020-07-01: null
+      2017-07-01:
+        value: 30000
+      2020-07-01:
+        value: null
     amount:
-      2017-07-01: 0.40
-      2018-07-01: 0.45
-      2020-07-01: null
+      2017-07-01:
+        value: 0.40
+      2018-07-01:
+        value: 0.45
+      2020-07-01:
+        value: null
   - threshold:
-      2017-07-01: 45000
-      2020-07-01: null
+      2017-07-01:
+        value: 45000
+      2020-07-01:
+        value: null
     amount:
-      2017-07-01: 0.05
-      2018-07-01: 0.075
-      2020-07-01: null
+      2017-07-01:
+        value: 0.05
+      2018-07-01:
+        value: 0.075
+      2020-07-01:
+        value: null
   - threshold:
-      2017-07-01: 200000
-      2020-07-01: null
+      2017-07-01:
+        value: 200000
+      2020-07-01:
+        value: null
     amount:
-      2017-07-01: 0
-      2020-07-01: null
+      2017-07-01:
+        value: 0
+      2020-07-01:
+        value: null
