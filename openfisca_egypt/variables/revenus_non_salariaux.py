@@ -204,14 +204,87 @@ class loyers_immeubles_batis(Variable):
     reference = "Law No. 91 of 2005, art. 39 and 41, as replaced by Law No. 196 of 2008"
 
 
+class valeur_locative_terres_agricoles(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Rental value of agricultural land, as used for the land tax of Law No. 113 of 1939 (art. 38, item 1; until "
+        "June 2013), in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 38, item 1 (Official Gazette No. 23 تابع of 9 June 2005, p. 26)"
+
+
+class valeur_locative_vergers_proprietaire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Rental value of land under fruit orchards (productive, more than three feddans), ornamental, medicinal and "
+        "aromatic plants (more than one feddan) and nurseries, farmed by the owner (art. 38, item 2; until June "
+        "2013), in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 38, item 2 (Official Gazette No. 23 تابع of 9 June 2005, p. 26)"
+
+
+class valeur_locative_vergers_locataire(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Rental value of land under fruit orchards (productive, more than three feddans), ornamental, medicinal and "
+        "aromatic plants (more than one feddan) and nurseries, farmed by a tenant (art. 38, item 2; until June "
+        "2013), in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 38, item 2 (Official Gazette No. 23 تابع of 9 June 2005, p. 26)"
+
+
+class valeur_locative_immeubles_batis(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Rental value of built property not let under the Civil Code (rental value used for the tax of Law No. 56 of "
+        "1954), the private residence of the taxpayer and his family excluded (art. 39; until June 2013), in EGP "
+        "per year"
+    )
+    reference = "Law No. 91 of 2005, art. 39, first paragraph (Official Gazette No. 23 تابع of 9 June 2005, p. 27)"
+
+
 class revenu_net_foncier(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Net income from built real estate: rents less a flat 50 % for all costs (art. 39 and 41), in EGP"
-    reference = "Law No. 91 of 2005, art. 39 and 41, as replaced by Law No. 196 of 2008"
+    label = (
+        "Net income from real estate, in EGP: from July 2013 rents of built property let under the Civil Code and "
+        "furnished units less a flat 50 % (art. 39 and 41, as replaced by Law No. 196 of 2008); before, also "
+        "agricultural land and rental values of built property (art. 38 and 39)"
+    )
+    reference = (
+        "Law No. 91 of 2005, art. 38, 39 and 41, as replaced or repealed by Law No. 196 of 2008 (applied from "
+        "1 July 2013)"
+    )
 
+    # Option of art. 40 (income on actual figures for all the land and built property, with regular books): not
+    # modelled; the actual income of those taxpayers is not entered in the rental-value inputs.
+    # Exemption of art. 43 (desert land, ten years): not modelled; exempt land is simply not entered.
+    # Art. 38, item 2, « 20 % of these incomes »: read as applying to the rental value (once for a tenant, twice for
+    # an owner), not to the net income after another deduction.
     def formula_2005_07_01(person, period, parameters):
+        foncier = parameters(period).impot_revenu.foncier
+        loyers = person("loyers_immeubles_batis", period) * (1 - foncier.abattement)
+        terres = person("valeur_locative_terres_agricoles", period) * (1 - foncier.terres_agricoles.abattement)
+        vergers = foncier.vergers_plantes
+        base_vergers = (
+            person("valeur_locative_vergers_proprietaire", period) * vergers.multiple_proprietaire
+            + person("valeur_locative_vergers_locataire", period) * vergers.multiple_locataire
+        )
+        batis = person("valeur_locative_immeubles_batis", period) * (1 - foncier.valeur_locative_batis.abattement)
+        return loyers + terres + base_vergers * (1 - vergers.abattement) + batis
+
+    # Law No. 196 of 2008 (art. 38 repealed, art. 39 rewritten), applied from 1 July 2013 (Decree-law No. 117 of
+    # 2014, art. 1): only rents of built property let under the Civil Code and furnished units remain.
+    def formula_2013_07_01(person, period, parameters):
         abattement = parameters(period).impot_revenu.foncier.abattement
         return person("loyers_immeubles_batis", period) * (1 - abattement)
 

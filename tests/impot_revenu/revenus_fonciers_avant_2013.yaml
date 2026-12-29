@@ -1,0 +1,74 @@
+# Art. 38 and 39 of Law No. 91 of 2005 before their repeal / rewriting by Law No. 196 of 2008 (applied from 1 July 2013,
+# Decree-law No. 117 of 2014, art. 1). A year is calculated with the law in force on 1 January: 2012 and 2013 follow the 2005
+# text, 2014 the rewritten text (rents only).
+
+- name: 2012, agricultural land, rental value less 30 %
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_agricoles:
+      2012: 10000
+  output:
+    revenu_net_foncier: 7000
+
+- name: 2012, orchards and ornamental plants, rental value (twice for an owner, once for a tenant) less 20 %
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_vergers_proprietaire:
+      2012: 1000
+    valeur_locative_vergers_locataire:
+      2012: 500
+  output:
+    # (1,000 x 2 + 500 x 1) x 0.8
+    revenu_net_foncier: 2000
+
+- name: 2012, rental value of built property less 40 %, rents under the Civil Code less 50 %
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_immeubles_batis:
+      2012: 5000
+    loyers_immeubles_batis:
+      2012: 20000
+  output:
+    # 5,000 x 0.6 + 20,000 x 0.5
+    revenu_net_foncier: 13000
+
+- name: 2012, all the real estate incomes in the schedule
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_agricoles:
+      2012: 10000
+    valeur_locative_immeubles_batis:
+      2012: 5000
+  output:
+    revenu_net_foncier: 10000
+    revenu_net_imposable: 10000
+    # exemption 5,000 (Decree-law No. 51 of 2011), then 10 % of 5,000
+    impot_revenu: 500
+
+- name: 2014, only rents under the Civil Code remain (Law No. 196 of 2008)
+  period: 2014
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_agricoles:
+      2014: 10000
+    valeur_locative_vergers_proprietaire:
+      2014: 1000
+    valeur_locative_immeubles_batis:
+      2014: 5000
+    loyers_immeubles_batis:
+      2014: 20000
+  output:
+    revenu_net_foncier: 10000
+
+- name: 2013, still the 2005 text (the law in force on 1 January applies to the year)
+  period: 2013
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_agricoles:
+      2013: 10000
+  output:
+    revenu_net_foncier: 7000

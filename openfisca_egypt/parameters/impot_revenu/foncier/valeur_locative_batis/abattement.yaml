@@ -1,0 +1,15 @@
+description: >-
+  Deduction for all costs from the rental value of built property, the rental value being that used for the tax of Law No. 56 of 1954, the private residence of the taxpayer and his family excluded (art. 39, first paragraph)
+metadata:
+  unit: /1
+  reference:
+    2005-07-01:
+      title: Law No. 91 of 2005, art. 39 (Official Gazette No. 23 تابع of 9 June 2005, p. 27)
+      href: https://www.wipo.int/wipolex/en/legislation/details/19870
+    2013-07-01:
+      title: Law No. 196 of 2008, art. 2 (repeal of art. 38, 40, 43 and 44 of Law No. 91 of 2005, Official Gazette No. 25 مكرر (ج) of 23 June 2008, p. 2), applied from 1 July 2013 under Decree-law No. 117 of 2014, art. 1
+values:
+  2005-07-01:
+    value: 0.4
+  2013-07-01:
+    value: null
