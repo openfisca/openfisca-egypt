@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.12.0
+
+* Real estate income of Law No. 91 of 2005 before its rewriting by Law No. 196 of 2008 (art. 38 repealed, art. 39
+  rewritten; applied from 1 July 2013 under Decree-law No. 117 of 2014, art. 1), read on the *Official Gazette* No. 23
+  تابع of 9 June 2005, p. 26-27. New inputs, used for the years up to 2013 included (law in force on 1 January):
+  - `valeur_locative_terres_agricoles` (art. 38, item 1): rental value of the land tax of Law No. 113 of 1939, less
+    30 % (parameter `impot_revenu.foncier.terres_agricoles.abattement`);
+  - `valeur_locative_vergers_proprietaire` and `valeur_locative_vergers_locataire` (art. 38, item 2: fruit orchards of
+    more than three feddans, ornamental, medicinal and aromatic plants of more than one feddan, nurseries): the
+    income is once the rental value for a tenant and twice for an owner
+    (`impot_revenu.foncier.vergers_plantes.multiple_locataire` = 1, `.multiple_proprietaire` = 2), less 20 %
+    (`impot_revenu.foncier.vergers_plantes.abattement`);
+  - `valeur_locative_immeubles_batis` (art. 39, first paragraph): rental value of the tax of Law No. 56 of 1954 for
+    built property not let under the Civil Code, less 40 % (`impot_revenu.foncier.valeur_locative_batis.abattement`),
+    the private residence of the taxpayer and his family being left out of the input.
+* `revenu_net_foncier` adds these incomes until the 2013 tax year included (law in force on 1 January); from 2014
+  (rewritten law applied from 1 July 2013)
+  only rents under the Civil Code and furnished units remain, as before.
+* Not modelled: option of art. 40 (income on actual figures, with regular books), exemption of desert land for ten
+  years (art. 43, item 2), art. 44 declaration.
+
 ## 0.11.0
 
 * Exemption of professionals in their first years of practice (art. 36, item 5 of Law No. 91 of 2005), new input
