@@ -167,3 +167,53 @@ class revenu_net_foncier(Variable):
     def formula_2005_07_01(person, period, parameters):
         abattement = parameters(period).impot_revenu.foncier.abattement
         return person("loyers_immeubles_batis", period) * (1 - abattement)
+
+
+class impots_fonciers_payes(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Real estate taxes paid by the taxpayer (land tax and built property tax; real estate tax on built property "
+        "since Law No. 196 of 2008), deductible under art. 45, in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 45"
+
+
+class credit_impots_fonciers(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Real estate taxes credited against the income tax on real estate income (art. 45, until June 2010), in EGP"
+    reference = "Law No. 91 of 2005, art. 45 (Official Gazette No. 23 تابع of 9 June 2005, p. 29)"
+
+    # Original text: the original real estate taxes (Laws No. 113 of 1939 and 56 of 1954) are deducted from the tax
+    # due under Part V of Book II (income from real estate), up to that tax. Reading: the tax due under Part V is
+    # the share of the schedule tax in proportion to the net real estate income in total net income.
+    def formula_2005_07_01(person, period, parameters):
+        foncier = person("revenu_net_foncier", period)
+        total = person("revenu_net_imposable", period)
+        part = np.where(total > 0, foncier / np.where(total > 0, total, 1), 0)
+        plafond = person("impot_revenu_bareme", period) * min_(part, 1)
+        return min_(person("impots_fonciers_payes", period), plafond)
+
+    # Law No. 73 of 2010, art. 16 (from 1 July 2010): the deduction is made from the base, no longer from the tax.
+    def formula_2010_07_01(person, period, parameters):
+        return person.empty_array()
+
+
+class impots_fonciers_deduits(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Real estate taxes deducted from the net real estate income (art. 45, since July 2010), in EGP per year"
+    reference = (
+        "Law No. 91 of 2005, art. 45, as amended by Law No. 73 of 2010, art. 16 (Official Gazette No. 21 تابع of "
+        "27 May 2010; in force 1 July 2010) and replaced by Law No. 196 of 2008, art. 3 (Official Gazette No. 25 "
+        "مكرر (ج) of 23 June 2008, p. 3)"
+    )
+
+    # « from the base of the tax due under Part V of Book II, up to that tax »: read as a deduction from the net
+    # real estate income, which it cannot exceed (no loss carried to the other categories).
+    def formula_2010_07_01(person, period, parameters):
+        return min_(person("impots_fonciers_payes", period), person("revenu_net_foncier", period))

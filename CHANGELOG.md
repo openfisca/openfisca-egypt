@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0
+
+* Real estate taxes paid (art. 45 of Law No. 91 of 2005), new input `impots_fonciers_payes`:
+  - until June 2010 (years up to 2010), credited against the tax due under Part V of Book II (income from real
+    estate), up to that tax (*Official Gazette* No. 23 تابع of 9 June 2005, p. 29; wording kept by Law No. 196 of
+    2008, art. 3): new variable `credit_impots_fonciers`;
+  - from 1 July 2010 (years from 2011), deducted from the base instead of the tax (Law No. 73 of 2010, art. 16,
+    *Official Gazette* No. 21 تابع of 27 May 2010): new variable `impots_fonciers_deduits`, subtracted in
+    `revenu_net_imposable`.
+* `impot_revenu` is now the schedule tax (`impot_revenu_bareme`, former formulas) less `credit_impots_fonciers`.
+* Reading choices: the "tax due under Part V" is the share of the schedule tax in proportion to the net real estate
+  income in total net income; after 2010, the deduction is capped at the net real estate income (no loss carried to
+  the other categories).
+
 ## 0.9.1
 
 * Metadata only: bracket values of `impot_revenu.bareme`, `.classes` and `.reduction` written as `{value: x}`

@@ -1,0 +1,72 @@
+# Impôts fonciers payés (art. 45 de la loi 91/2005) : imputés sur la part de l'impôt afférente aux revenus fonciers
+# jusqu'en juin 2010 ; déduits de la base (revenu foncier net) depuis la loi 73/2010, art. 16 (1er juillet 2010).
+# Une année suit la loi en vigueur au 1er janvier : 2010 relève encore de l'imputation, 2011 de la déduction.
+
+- name: 2008, real estate taxes credited within the share of the tax on real estate income
+  period: 2008
+  absolute_error_margin: 0.01
+  input:
+    benefice_commercial_industriel:
+      2008: 30000
+    loyers_immeubles_batis:
+      2008: 20000
+    impots_fonciers_payes:
+      2008: 800
+  output:
+    revenu_net_foncier: 10000
+    revenu_net_imposable: 40000
+    # 15,000 x 10 % + 20,000 x 15 % = 4,500
+    impot_revenu_bareme: 4500
+    # share of real estate income 10,000 / 40,000 = 25 %, i.e. 1,125; 800 paid, all credited
+    credit_impots_fonciers: 800
+    impot_revenu: 3700
+
+- name: 2010, credit capped at the share of the tax on real estate income
+  period: 2010
+  absolute_error_margin: 0.01
+  input:
+    benefice_commercial_industriel:
+      2010: 30000
+    loyers_immeubles_batis:
+      2010: 20000
+    impots_fonciers_payes:
+      2010: 2000
+  output:
+    impots_fonciers_deduits: 0
+    # min(2,000, 25 % x 4,500)
+    credit_impots_fonciers: 1125
+    impot_revenu: 3375
+
+- name: 2011, real estate taxes deducted from the base (Law No. 73 of 2010)
+  period: 2011
+  absolute_error_margin: 0.01
+  input:
+    benefice_commercial_industriel:
+      2011: 30000
+    loyers_immeubles_batis:
+      2011: 20000
+    impots_fonciers_payes:
+      2011: 2000
+  output:
+    impots_fonciers_deduits: 2000
+    revenu_net_imposable: 38000
+    credit_impots_fonciers: 0
+    # 15,000 x 10 % + 18,000 x 15 % = 4,200
+    impot_revenu: 4200
+
+- name: 2026, deduction capped at the net real estate income
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    benefice_commercial_industriel:
+      2026: 100000
+    loyers_immeubles_batis:
+      2026: 24000
+    impots_fonciers_payes:
+      2026: 15000
+  output:
+    revenu_net_foncier: 12000
+    impots_fonciers_deduits: 12000
+    revenu_net_imposable: 100000
+    # 15,000 x 10 % + 15,000 x 15 % + 30,000 x 20 % = 9,750
+    impot_revenu: 9750

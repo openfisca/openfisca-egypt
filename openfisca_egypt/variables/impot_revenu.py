@@ -11,7 +11,7 @@ class revenu_net_imposable(Variable):
     entity = Person
     definition_period = YEAR
     label = "Total annual net income subject to the schedule of art. 8 (the four categories of art. 6), in EGP"
-    reference = "Law No. 91 of 2005, art. 6 and 8"
+    reference = "Law No. 91 of 2005, art. 6, 8 and 45, as amended by Law No. 73 of 2010"
 
     def formula(person, period, parameters):
         # Each category is taken at zero at least: losses are not offset between categories in this version.
@@ -20,6 +20,7 @@ class revenu_net_imposable(Variable):
             + max_(person("benefice_commercial_industriel", period), 0)
             + person("revenu_net_professions", period)
             + person("revenu_net_foncier", period)
+            - person("impots_fonciers_deduits", period)
         )
 
 
@@ -171,7 +172,18 @@ class impot_revenu(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Personal income tax due on the schedule of art. 8, in EGP per year"
+    label = "Personal income tax due, after the credit for real estate taxes (art. 8 and 45), in EGP per year"
+    reference = "Law No. 91 of 2005, art. 8 and 45"
+
+    def formula_2005_07_01(person, period, parameters):
+        return person("impot_revenu_bareme", period) - person("credit_impots_fonciers", period)
+
+
+class impot_revenu_bareme(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Personal income tax on the schedule of art. 8, before the credit for real estate taxes, in EGP per year"
     reference = (
         "Law No. 91 of 2005, art. 8, as replaced by Decree-laws No. 51 of 2011 and 96 of 2015, Laws No. 11 of 2013, "
         "82 of 2017, 97 of 2018, 26 of 2020, 30 of 2023, 175 of 2023 and 7 of 2024"
