@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+* Donations deducted from the net income of non-commercial professions (art. 34 of Law No. 91 of 2005, read on the
+  *Official Gazette* No. 23 تابع of 9 June 2005, p. 24): donations to the government, local administrative units and
+  public legal persons up to the net annual income (`dons_organismes_publics`); donations and grants to registered
+  associations and foundations, supervised schools and hospitals and research institutions up to 10 % of it
+  (`dons_associations`, parameter `impot_revenu.professions.plafond_dons_associations`). New intermediate variable
+  `revenu_professions_avant_dons`; `revenu_net_professions` now subtracts `dons_professions_deduits`.
+* Reading choice: "net annual income" of art. 34 read as the net income of the profession after the deduction of
+  art. 33. Donations against other categories of income are not deductible (art. 34, para. 2).
+
 ## 0.8.2
 
 * Metadata only: references for `impot_revenu.classe_superieure.seuil` (Law No. 26 of 2020, Law No. 30 of 2023)

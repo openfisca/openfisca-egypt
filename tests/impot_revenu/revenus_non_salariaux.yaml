@@ -72,3 +72,38 @@
       2026: -50000
   output:
     revenu_net_imposable: 197956
+
+- name: Donations of a professional in 2026, public bodies up to net income, associations up to 10 % (art. 34)
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2026: 100000
+    frais_professions_non_commerciales:
+      2026: 40000
+    comptabilite_reguliere:
+      2026: true
+    cotisations_primes_professions:
+      2026: 12000
+    dons_organismes_publics:
+      2026: 2000
+    dons_associations:
+      2026: 8000
+  output:
+    revenu_professions_avant_dons: 51000
+    # 2,000 + min(8,000, 5,100) = 7,100
+    dons_professions_deduits: 7100
+    revenu_net_professions: 43900
+
+- name: Donations to public bodies cannot exceed net income (art. 34)
+  period: 2015
+  absolute_error_margin: 0.01
+  input:
+    recettes_professions_non_commerciales:
+      2015: 10000
+    dons_organismes_publics:
+      2015: 50000
+  output:
+    revenu_professions_avant_dons: 9000
+    dons_professions_deduits: 9000
+    revenu_net_professions: 0
