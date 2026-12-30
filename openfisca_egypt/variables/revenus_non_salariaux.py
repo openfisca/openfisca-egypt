@@ -1,6 +1,8 @@
+from datetime import date
+
 import numpy as np
 
-from openfisca_core.model_api import YEAR, Variable, max_, min_
+from openfisca_core.model_api import YEAR, Variable, max_, min_, where
 
 from openfisca_egypt.entities import Person
 
@@ -251,6 +253,76 @@ class valeur_locative_immeubles_batis(Variable):
     reference = "Law No. 91 of 2005, art. 39, first paragraph (Official Gazette No. 23 تابع of 9 June 2005, p. 27)"
 
 
+class valeur_locative_terres_desertiques(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Rental value of land cultivated in desert land, valued as agricultural land (art. 38, item 1), exempt for "
+        "ten years from the date the land is considered productive (art. 43, item 2; until June 2013), in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 38, item 1 and art. 43, item 2 (Official Gazette No. 23 تابع of 9 June 2005, p. 26 and 28)"
+
+
+class date_mise_en_production_terres_desertiques(Variable):
+    value_type = date
+    default_value = date(1970, 1, 1)
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Date on which the cultivated desert land is considered productive, set by the guiding criteria of a decision "
+        "of the Minister of Finance with the Minister of Agriculture (art. 43, item 2)"
+    )
+    reference = "Law No. 91 of 2005, art. 43, item 2 (Official Gazette No. 23 تابع of 9 June 2005, p. 28)"
+
+
+class part_exoneree_terres_desertiques(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Share of the year covered by the ten-year exemption of cultivated desert land (art. 43, item 2)"
+    reference = "Law No. 91 of 2005, art. 43, item 2 (Official Gazette No. 23 تابع of 9 June 2005, p. 28)"
+
+    # « for ten years beginning on the date the land is considered productive »: the year is exempt for the days
+    # it shares with that period.
+    def formula_2005_07_01(person, period, parameters):
+        duree = parameters(period).impot_revenu.foncier.terres_desertiques.duree_exoneration
+        debut = person("date_mise_en_production_terres_desertiques", period).astype("datetime64[D]")
+        mois = debut.astype("datetime64[M]")
+        fin = (mois + np.timedelta64(12 * int(duree), "M")).astype("datetime64[D]") + (
+            debut - mois.astype("datetime64[D]")
+        )
+        debut_annee = np.datetime64(period.start.offset("first-of", "year").date, "D")
+        fin_annee = np.datetime64(period.stop.date, "D") + np.timedelta64(1, "D")
+        jours = (fin_annee - debut_annee).astype(int)
+        commun = (np.minimum(fin, fin_annee) - np.maximum(debut, debut_annee)).astype(int)
+        return np.clip(commun, 0, jours) / jours
+
+
+class option_revenu_reel_foncier(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "The taxpayer opted for the income of all his agricultural land and built property (art. 38 and art. 39, "
+        "first paragraph) on actual figures: request covering all of them, filed within the time limit of the annual "
+        "return, with regular books (art. 40; until June 2013)"
+    )
+    reference = "Law No. 91 of 2005, art. 40 (Official Gazette No. 23 تابع of 9 June 2005, p. 27)"
+
+
+class revenu_reel_foncier(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Actual net income of all the agricultural land and built property otherwise valued on rental values "
+        "(art. 38 and art. 39, first paragraph), from regular books, exempt desert land left out, under the option "
+        "of art. 40, in EGP per year"
+    )
+    reference = "Law No. 91 of 2005, art. 40 (Official Gazette No. 23 تابع of 9 June 2005, p. 27)"
+
+
 class revenu_net_foncier(Variable):
     value_type = float
     entity = Person
@@ -265,9 +337,10 @@ class revenu_net_foncier(Variable):
         "1 July 2013)"
     )
 
-    # Option of art. 40 (income on actual figures for all the land and built property, with regular books): not
-    # modelled; the actual income of those taxpayers is not entered in the rental-value inputs.
-    # Exemption of art. 43 (desert land, ten years): not modelled; exempt land is simply not entered.
+    # Option of art. 40: the actual income replaces the rental-value incomes of art. 38 and art. 39, first paragraph;
+    # rents under the Civil Code (art. 39, third paragraph) and furnished units (art. 41) are already actual figures.
+    # Exemption of art. 43, item 2: cultivated desert land is valued as agricultural land (item 1), outside the share
+    # of the year covered by the ten-year exemption.
     # Art. 38, item 2, « 20 % of these incomes »: read as applying to the rental value (once for a tenant, twice for
     # an owner), not to the net income after another deduction.
     def formula_2005_07_01(person, period, parameters):
@@ -280,7 +353,14 @@ class revenu_net_foncier(Variable):
             + person("valeur_locative_vergers_locataire", period) * vergers.multiple_locataire
         )
         batis = person("valeur_locative_immeubles_batis", period) * (1 - foncier.valeur_locative_batis.abattement)
-        return loyers + terres + base_vergers * (1 - vergers.abattement) + batis
+        desertiques = (
+            person("valeur_locative_terres_desertiques", period)
+            * (1 - person("part_exoneree_terres_desertiques", period))
+            * (1 - foncier.terres_agricoles.abattement)
+        )
+        forfaitaire = terres + base_vergers * (1 - vergers.abattement) + batis + desertiques
+        reel = person("revenu_reel_foncier", period)
+        return loyers + where(person("option_revenu_reel_foncier", period), reel, forfaitaire)
 
     # Law No. 196 of 2008 (art. 38 repealed, art. 39 rewritten), applied from 1 July 2013 (Decree-law No. 117 of
     # 2014, art. 1): only rents of built property let under the Civil Code and furnished units remain.

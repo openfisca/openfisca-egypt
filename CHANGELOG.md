@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.13.0
+
+* Real estate income before Law No. 196 of 2008 (applied from 1 July 2013), read on the *Official Gazette* No. 23 تابع
+  of 9 June 2005, p. 27-28; used for the years up to 2013 included (law in force on 1 January):
+  - option of art. 40: `option_revenu_reel_foncier` (request covering all the agricultural land and built property,
+    filed within the time limit of the annual return, with regular books) and `revenu_reel_foncier` (actual net
+    income); under the option, the actual income replaces the rental-value incomes of art. 38 and art. 39, first
+    paragraph, in `revenu_net_foncier`;
+  - exemption of art. 43, item 2: `valeur_locative_terres_desertiques` and
+    `date_mise_en_production_terres_desertiques`; land cultivated in desert land is exempt for ten years from the date
+    it is considered productive (parameter `impot_revenu.foncier.terres_desertiques.duree_exoneration`), the year
+    being exempt for the days it shares with that period (`part_exoneree_terres_desertiques`), and is otherwise valued
+    as agricultural land (art. 38, item 1, less 30 %).
+* Art. 44 (statement of the land and built property owned, filed with the real estate tax collection office): a
+  reporting duty without effect on the tax, not modelled.
+
 ## 0.12.0
 
 * Real estate income of Law No. 91 of 2005 before its rewriting by Law No. 196 of 2008 (art. 38 repealed, art. 39

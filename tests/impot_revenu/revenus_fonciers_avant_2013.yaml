@@ -72,3 +72,74 @@
       2013: 10000
   output:
     revenu_net_foncier: 7000
+
+- name: 2012, cultivated desert land within the ten-year exemption (art. 43, item 2)
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_desertiques:
+      2012: 10000
+    date_mise_en_production_terres_desertiques:
+      2012: '2005-03-01'
+  output:
+    part_exoneree_terres_desertiques: 1
+    revenu_net_foncier: 0
+
+- name: 2012, cultivated desert land whose exemption ends during the year (art. 43, item 2)
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_desertiques:
+      2012: 36600
+    date_mise_en_production_terres_desertiques:
+      2012: '2002-07-01'
+  output:
+    # exempt until 30 June 2012: 182 days of 366
+    part_exoneree_terres_desertiques: 0.497268
+    # 36,600 x 184 / 366 x 0.7
+    revenu_net_foncier: 12880
+
+- name: 2012, cultivated desert land after the exemption, valued as agricultural land
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    valeur_locative_terres_desertiques:
+      2012: 10000
+    date_mise_en_production_terres_desertiques:
+      2012: '1990-01-01'
+  output:
+    part_exoneree_terres_desertiques: 0
+    revenu_net_foncier: 7000
+
+- name: 2012, option for actual income (art. 40) replaces the rental values, rents under the Civil Code kept
+  period: 2012
+  absolute_error_margin: 0.01
+  input:
+    option_revenu_reel_foncier:
+      2012: true
+    revenu_reel_foncier:
+      2012: 4000
+    valeur_locative_terres_agricoles:
+      2012: 10000
+    valeur_locative_immeubles_batis:
+      2012: 5000
+    loyers_immeubles_batis:
+      2012: 20000
+  output:
+    # 4,000 + 20,000 x 0.5
+    revenu_net_foncier: 14000
+
+- name: 2014, option of art. 40 and desert land no longer apply (Law No. 196 of 2008)
+  period: 2014
+  absolute_error_margin: 0.01
+  input:
+    option_revenu_reel_foncier:
+      2014: true
+    revenu_reel_foncier:
+      2014: 4000
+    valeur_locative_terres_desertiques:
+      2014: 10000
+    loyers_immeubles_batis:
+      2014: 20000
+  output:
+    revenu_net_foncier: 10000
